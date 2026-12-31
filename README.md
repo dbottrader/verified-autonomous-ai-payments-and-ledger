@@ -1,5 +1,8 @@
 # ASIN-HHC Corporate Evaluation Kit
 
+**Archived on Zenodo (2026-12-31):** this kit — DOI [10.5281/zenodo.25851093](https://doi.org/10.5281/zenodo.25851093) · Companion evidence: PQC-VERIFY-001 case study — DOI [10.5281/zenodo.25850999](https://doi.org/10.5281/zenodo.25850999)
+
+
 ASIN-HHC LLC · Springfield, Missouri, USA
 
 **Payment releases only when work is verified — by independent replay, against a public, hash-chained ledger. We publish the record so you don't have to trust us.**
