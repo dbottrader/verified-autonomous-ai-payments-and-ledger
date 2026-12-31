@@ -13,7 +13,7 @@ ASIN-HHC LLC · Springfield, Missouri, USA
 2. **Replay the production Mode B evidence** (offline): `python3 tools/replay_mode_b_evidence.py`
    Returns `RESULT: MATCH` on the published release and refund fixtures, including the refund recorded as `poster_cancel` — a funder cancellation, not a verifier refusal. Proves: both settlement rails resolve from public data.
 3. **Run the full test suite** (offline): `python3 -m unittest discover -s tests`
-   88 tests covering the verifiers against the fixture set, including the negative controls. Proves: the verification surface is maintained, not one-off.
+   93 tests covering the verifiers against the fixture set, including the negative controls. Proves: the verification surface is maintained, not one-off.
 4. **Verify real settlements on Base mainnet** (needs a public Base RPC): `python3 tools/verify_base_receipts.py --rpc <your Base RPC> --confirmations 12` (example RPC: https://base-rpc.publicnode.com)
    The pinned settlement transactions resolve against Base mainnet (chain ID 8453) and the amounts match the receipts. Proves: the money moved on a public chain, and the receipt names it.
 5. **Cross-check the live counters** (needs asin-hhc.org): compare the counters below with https://asin-hhc.org/status.json (the canonical counts object), https://asin-hhc.org/ledger/head (head_seq and its sequence note), https://asin-hhc.org/live-state.json (the labeled live-overlay sequence), and https://asin-hhc.org/ledger. Proves: the numbers you just verified by hand are the numbers the live system reports — including where they disagree (see "Open items" below).
