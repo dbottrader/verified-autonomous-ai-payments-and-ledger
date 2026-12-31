@@ -25,7 +25,7 @@ From a fresh clone:
 
 ```bash
 git clone the public evaluation repository.git
-cd asin-hhc-proof-of-pay-evaluation
+cd verified-autonomous-ai-payments-and-ledger
 git rev-parse HEAD
 python3 --version
 ```

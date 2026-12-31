@@ -69,7 +69,7 @@
       ],
       "properties": {
         "repository": {
-          "const": "dbottrader/asin-hhc-proof-of-pay-evaluation"
+          "const": "dbottrader/verified-autonomous-ai-payments-and-ledger"
         },
         "branch": {
           "type": "string"

@@ -163,7 +163,7 @@ def save_http_capture(url: str, out: Path, raw: bytes, status: int,
 
 
 def get_json(url: str, out: Path) -> tuple[dict[str, Any], bytes]:
-    req = urllib.request.Request(url, headers={"User-Agent": "asin-hhc-proof-of-pay-evaluation/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "verified-autonomous-ai-payments-and-ledger/1.0"})
     with urllib.request.urlopen(req, timeout=60) as response:
         raw = response.read()
         save_http_capture(url, out, raw, response.status,
@@ -175,7 +175,7 @@ def get_json(url: str, out: Path) -> tuple[dict[str, Any], bytes]:
 
 
 def get_text(url: str, out: Path) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "asin-hhc-proof-of-pay-evaluation/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "verified-autonomous-ai-payments-and-ledger/1.0"})
     with urllib.request.urlopen(req, timeout=60) as response:
         raw = response.read()
         save_http_capture(url, out, raw, response.status,
@@ -184,7 +184,7 @@ def get_text(url: str, out: Path) -> str:
 
 
 def get_optional_text(url: str, out: Path) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": "asin-hhc-proof-of-pay-evaluation/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "verified-autonomous-ai-payments-and-ledger/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=60) as response:
             raw = response.read()
@@ -276,7 +276,7 @@ def rpc_call(endpoint: str, method: str, params: list[Any], transcript: Path, ca
     req = urllib.request.Request(
         endpoint,
         data=request_text.encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": "asin-hhc-proof-of-pay-evaluation/1.0"},
+        headers={"Content-Type": "application/json", "User-Agent": "verified-autonomous-ai-payments-and-ledger/1.0"},
         method="POST"
     )
     try:

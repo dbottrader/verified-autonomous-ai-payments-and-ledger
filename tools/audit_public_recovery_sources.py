@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-UA = "asin-hhc-proof-of-pay-evaluation/1.0"
+UA = "verified-autonomous-ai-payments-and-ledger/1.0"
 REPOS = {
     "recovered": "recovered-data-repository (private; excluded)",
     "skills": "dbottrader/asin-hhc-skills",

@@ -1,6 +1,6 @@
 # Publication status
 
-This repository (`dbottrader/asin-hhc-proof-of-pay-evaluation`) contains the clean-history public evaluation kit for ASIN-HHC: a verification-and-compensation system in which work is checked by independent replay before compensation releases.
+This repository (`dbottrader/verified-autonomous-ai-payments-and-ledger`) contains the clean-history public evaluation kit for ASIN-HHC: a verification-and-compensation system in which work is checked by independent replay before compensation releases.
 
 ## Scope of the public edition
 
