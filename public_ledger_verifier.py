@@ -2,6 +2,12 @@
 
 This verifies the published ledger hash algorithm and adjacent hash linkage.
 It does not query Base, authenticate a signer, or establish payment finality.
+Scope: hash integrity and linkage only — signature and authority checks are
+out of scope for this fixture verifier and are not implied by a MATCH.
+
+The expected job/program binding defaults to the published fixture's values
+and can be overridden by the caller, so the verifier is not hard-bound to a
+single fixture.
 """
 from __future__ import annotations
 
@@ -25,7 +31,11 @@ def recompute_entry_hash(entry: dict[str, Any]) -> str:
     return hashlib.sha256(canonical_ledger_bytes(entry)).hexdigest()
 
 
-def verify_public_ledger_fixture(fixture: Any) -> dict[str, str]:
+def verify_public_ledger_fixture(
+    fixture: Any,
+    expected_job_id: str = "job_20261225_118dc5",
+    expected_program: str = "AVN-ESCROW",
+) -> dict[str, str]:
     if not isinstance(fixture, dict):
         return {"verdict": "REFUSAL", "reason": "fixture_not_object"}
     if fixture.get("schema") != FIXTURE_SCHEMA:
@@ -56,8 +66,8 @@ def verify_public_ledger_fixture(fixture: Any) -> dict[str, str]:
         payload = json.loads(entry["payload"])
     except (TypeError, ValueError):
         return {"verdict": "REFUSAL", "reason": "payload_json_invalid"}
-    if payload.get("job_id") != "job_20261225_118dc5":
+    if payload.get("job_id") != expected_job_id:
         return {"verdict": "REFUSAL", "reason": "unexpected_job_id"}
-    if payload.get("program") != "AVN-ESCROW":
+    if payload.get("program") != expected_program:
         return {"verdict": "REFUSAL", "reason": "unexpected_program"}
     return {"verdict": "MATCH", "reason": "ledger_hashes_and_adjacent_link_recomputed"}

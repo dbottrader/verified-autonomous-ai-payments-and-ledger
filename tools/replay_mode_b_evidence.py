@@ -33,7 +33,10 @@ def sha256_file(path: pathlib.Path) -> str:
 
 def load_and_replay(label: str, path: pathlib.Path, expected_kinds: list[str], emit: bool = True) -> list[str]:
     errors: list[str] = []
-    fixture = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{label}: fixture unreadable or invalid JSON ({exc})"]
     records = fixture.get("records", [])
     kinds = [r.get("kind") for r in records]
     if kinds != expected_kinds:
