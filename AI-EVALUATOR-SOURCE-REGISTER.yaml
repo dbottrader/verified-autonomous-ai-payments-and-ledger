@@ -1,0 +1,144 @@
+schema_version: "1.0"
+prepared_at: "2026-12-30"
+project: "ASIN-HHC"
+sources:
+  - id: S01
+    title: "ASIN-HHC public homepage and product map"
+    url: "https://asin-hhc.org/"
+    supports: ["public product areas", "high-level system purpose"]
+    limitation: "A product listing does not prove equal maturity or production readiness."
+  - id: S02
+    title: "Track separation: deterministic core and experimental research"
+    url: "https://asin-hhc.org/tracks"
+    supports: ["Track 1 / Track 2 separation", "research maturity caveats"]
+    limitation: "Contains dated count text; refresh live state for current counts."
+  - id: S03
+    title: "Machine-readable live state"
+    url: "https://asin-hhc.org/live-state.json"
+    supports: ["live ledger head", "settlement class reconciliation", "dated counts"]
+    limitation: "Fetched 2026-12-30T14:40:03.620Z; live head seq 891, head hash 5be3497fc1a349832de46063095b0381e1fcd0ed8eb6bbd47c6bd18f0259407c; eight reconciled settlement rows; counts remain dated 2026-12-26. Re-fetch before current-state claims."
+  - id: S04
+    title: "Ledger head and snapshot/live distinction"
+    url: "https://asin-hhc.org/ledger/head"
+    supports: ["served snapshot head", "honest-count semantics", "pointer to live head"]
+    limitation: "Fetched 2026-12-30T14:40:04.479Z; head_seq 853 is the served snapshot head, not live head 891. Snapshot base is seq 849; use /live-state.json for live head."
+  - id: S05
+    title: "Machine-generated operations feed"
+    url: "https://asin-hhc.org/ops.json"
+    supports: ["operations feed fields and generated timestamp"]
+    limitation: "Generated 2026-12-29T22:44:04Z; stale relative to the 2026-12-30 live-state capture. Refresh before relying on it."
+  - id: S06
+    title: "Public status board"
+    url: "https://asin-hhc.org/status"
+    supports: ["as-of 2026-12-26 settlement breakdown", "public product status context"]
+    limitation: "Fetched 2026-12-30: page still says Mode B manual review is required and labels the poster_cancel refund Refusal-refunded. Rendered numeric board values were not present in the retrieved text. Both wording and data rendering require current recheck."
+  - id: S07
+    title: "Enterprise offers"
+    url: "https://asin-hhc.org/enterprise"
+    supports: ["published engagement ladder and sponsorship options"]
+    limitation: "Published prices are indicative scope anchors, not proof of sales."
+  - id: S08
+    title: "Evaluation dataset"
+    url: "https://asin-hhc.org/eval-dataset"
+    supports: ["licensed graded multi-seat corpus concept and exclusions"]
+    limitation: "Does not grant access to raw or proprietary corpora."
+  - id: S09
+    title: "ASNB/3 toolkit"
+    url: "https://asin-hhc.org/asnb3-toolkit"
+    supports: ["agent-to-agent communication specification and reference implementation"]
+    limitation: "Unkeyed seal is tamper-evidence only, not sender authentication or confidentiality."
+  - id: S10
+    title: "Public evidence atlas"
+    url: "https://asin-hhc.org/evidence"
+    supports: ["navigation to public evidence records"]
+    limitation: "An index is not independent verification of every indexed claim."
+  - id: S11
+    title: "Deterministic core"
+    url: "https://asin-hhc.org/core"
+    supports: ["core verification and settlement framing"]
+    limitation: "Evaluate concrete endpoints and source code."
+  - id: S12
+    title: "ASIN-HHC operating pipeline"
+    url: "https://asin-hhc.org/pipeline"
+    supports: ["Issue → Identify → Build → Code → Deploy → Publish → Recall"]
+    limitation: "Published copy is dated 2026-12-18; embedded counts are historical."
+  - id: S13
+    title: "Seat instructions"
+    url: "https://asin-hhc.org/seat-instructions"
+    supports: ["source-first evidence discipline and operating boundaries"]
+    limitation: "Instructions are not independent evidence that every workflow is implemented."
+  - id: S14
+    title: "Public corporate evaluation repository"
+    url: "this-repository"
+    supports: ["runnable verifier, tests, production-derived fixtures, disclosures"]
+    limitation: "Bounded public kit, not private production system."
+  - id: S15
+    title: "Corporate readiness audit (2026-12-29)"
+    url: "CORPORATE-READINESS-AUDIT-2026-12-29.md"
+    supports: ["evidence grades", "exact remaining proof obligations"]
+    limitation: "Dated audit; refresh feeds and rerun checks."
+  - id: S16
+    title: "Public historical evidence register"
+    url: "ASIN-HHC-PUBLIC-HISTORICAL-EVIDENCE-REGISTER.md"
+    supports: ["historical successes, failures, refusals, incidents, errata, corrections"]
+    limitation: "Indexing is not full row-by-row reconciliation."
+  - id: S17
+    title: "Non-synthetic Mode B replay disclosure"
+    url: "NON-SYNTHETIC-MODE-B-REPLAY.md"
+    supports: ["production-derived fixture replay boundaries"]
+    limitation: "Pinned extracts are not full live-source extraction."
+  - id: S18
+    title: "Mode B source disclosure review"
+    supports: ["public/private implementation boundary"]
+    limitation: "Does not expose private production implementation."
+  - id: S19
+    title: "IP and engagement boundary"
+    url: "IP-AND-ENGAGEMENT-BOUNDARY.md"
+    supports: ["licensing, data access, confidentiality, engagement limits"]
+    limitation: "No rights transfer or proprietary access implied."
+  - id: S20
+    title: "CI run: corporate evaluation kit"
+    url: "the public evaluation repository/actions/runs/52463337935"
+    supports: ["2026-12-29 three-matrix-job replay and five Base transaction checks"]
+    limitation: "Historical run evidence tied to its audited commit."
+  - id: S21
+    title: "CI run: institutional package index update"
+    url: "the public evaluation repository/actions/runs/52770444106"
+    supports: ["workflow completed successfully for commit d789f86cea63aefd6f670f8c9cf1d8746857747c"]
+    limitation: "Confirms package-link update workflow, not a production security audit."
+  - id: S22
+    title: "Institutional target package index"
+    url: "the public evaluation repository/tree/main/TARGET-PACKAGES"
+    supports: ["22 target-specific evaluation briefs"]
+    limitation: "Packages are proposals, not evidence of contact, endorsement, or partnership."
+  - id: S23
+    title: "Founder statement on public dissemination and committee-guided development"
+    supports: ["founder-stated public visibility and decentralized distribution strategy", "founder account of committee-guided development", "artifact-specific licensing and compensated-engagement boundary"]
+    limitation: "A public founder statement establishes the stated strategy and attribution, but is not independent proof of individual committee contributions or deployed decentralized mirrors."
+  - id: S24
+    title: "ASIN-HHC Code Corpus — public Hugging Face dataset"
+    url: "https://huggingface.co/datasets/Denniscp8222/ASIN-HHC-Code-Corpus"
+    supports: ["public MIT-licensed code corpus", "3,455 deduplicated code blocks", "provenance fields"]
+    limitation: "Dataset card states inclusion is build material, not tested or verified evidence; license applies as published."
+  - id: S25
+    title: "ASIN-HHC Code Corpus — public source repository"
+    url: "https://github.com/dbottrader/ASIN-HHC-Code-Corpus"
+    supports: ["public corpus extraction code", "per-block files", "indexes and provenance materials"]
+    limitation: "Repository visibility does not establish that separate private corpora or archives are public."
+  - id: S26
+    title: "ASIN-DMT-World public development repository"
+    url: "https://github.com/dbottrader/ASIN-DMT-World"
+    supports: ["public DMT Codex faithful-port source-control workspace", "handoff protocol", "manifests and receipts"]
+    limitation: "Related development artifact; not evidence of ASIN-HHC production capabilities."
+
+  - id: S27
+    title: "Status JSON endpoint response"
+    url: "https://asin-hhc.org/status.json"
+    supports: ["observed redirect-style response and worker-version/count-string mismatch"]
+    limitation: "Fetched 2026-12-30: response is a redirect-style stub with counts string sales 0 / settled 2 / seq 824 / QUEST-004 46/50 / JOIN-001 0/100 and worker_version 3.922; this conflicts in date/version/scope with /live-state.json. Preserve raw response and re-fetch after any deployment."
+  - id: S28
+    title: "Provider-neutral AI evaluator launch pack"
+    url: "AI-EVALUATOR-START-HERE.md"
+    supports: ["open AI evaluation instructions", "reusable provider-neutral prompt", "standard report and JSON result format"]
+    limitation: "A prompt and schema make evaluation accessible and comparable; they are not themselves an independent evaluation result."
+

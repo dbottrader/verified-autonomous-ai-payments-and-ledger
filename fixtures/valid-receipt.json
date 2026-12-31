@@ -1,0 +1,9 @@
+{
+  "schema": "asin-hhc-eval-receipt/1",
+  "payload": {
+    "artifact": "public-fixture-001",
+    "claim": "unchanged synthetic receipt",
+    "sequence": 1
+  },
+  "payload_sha256": "ff33daf8a52bcb002cc1d862dc07d342cb076faffb58ae6511593bdd0720b998"
+}

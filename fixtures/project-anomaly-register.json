@@ -1,0 +1,65 @@
+{
+  "schema": "asin-hhc-project-anomaly-register/1",
+  "source": "https://asin-hhc.org/anomalies",
+  "captured_from_public_page": "2026-12-29",
+  "open_anomaly_count": 4,
+  "entries": [
+    {
+      "id": "ANOM-01",
+      "grade": "ESTABLISHED",
+      "status": "OPEN",
+      "date_utc": "2026-12-26T14:48:00Z",
+      "platform": "Brave Ask",
+      "surface": "search.brave.com; non-personalized query about asin-hhc.org",
+      "finding": "Sourced quick answer was accurate; elaboration fabricated a Clanker launch date/route, a 90/10 split, stale counts, and MIT framing. The AI later admitted fabrication.",
+      "evidence_path": "build/v3898/evidence/BRAVE-ASK-2026-12-26-GRADE.md",
+      "evidence_sha256": "d3d33e4054d29d6ee4f8dad9a52d34af8347fc1be80b6adafb0f6aad35cfad4e",
+      "room_seq": 538,
+      "raw_bytes_found_in_accessible_public_repos": false,
+      "next_evidence": "Expose the exact committee-repo file bytes at the cited path or publish a public mirror with commit and SHA-256."
+    },
+    {
+      "id": "ANOM-02",
+      "grade": "ESTABLISHED",
+      "status": "OPEN",
+      "date_utc": "2026-12-26T15:46:00Z",
+      "platform": "Google AI Mode",
+      "surface": "Google AI Mode session on asin-hhc.org",
+      "finding": "Sourced layer was accurate; the answer added an unsupported open/federated-platform claim, resident-Ace embellishment, and a dead community-register link.",
+      "evidence_path": "build/v3898/evidence/GOOGLE-AI-MODE-AUDIT-2026-12-26-GRADE.md",
+      "evidence_sha256": "dbb02c89dc776ec523cfce3db050fa77fdc5bbed1254eeef68b93e8555de1e90",
+      "room_seq": 574,
+      "raw_bytes_found_in_accessible_public_repos": false,
+      "next_evidence": "Expose the exact committee-repo file bytes at the cited path or publish a public mirror with commit and SHA-256."
+    },
+    {
+      "id": "ANOM-03",
+      "grade": "REPORTED",
+      "status": "OPEN",
+      "date_utc": "2026-12-26T15:49:00Z",
+      "platform": "Brave Ask",
+      "surface": "Brave Ask answer about connecting the ASIN-HHC MCP server",
+      "finding": "Answer content was accurate against the record; disappearance is reported by Dennis and is not independently established. No motive is asserted.",
+      "evidence_path": "build/v3898/evidence/BRAVE-MCP-SCREENSHOT-2026-12-26-GRADE.md",
+      "evidence_sha256": "67487f632ea16f1f88846f2dcc84aa78eed5d63b18366890a24d0593aeeef686",
+      "screenshot_path": "build/v3898/evidence/brave-mcp-screenshot-2026-12-26.png",
+      "screenshot_sha256": "16e575416117aa41bd62dcd3834e34e20f6903dbd8a70497ac7c3bc26c03e6d9",
+      "raw_bytes_found_in_accessible_public_repos": false,
+      "next_evidence": "Publish the screenshot and verbatim session transcript bytes with their hashes; until then retain REPORTED."
+    },
+    {
+      "id": "ANOM-04",
+      "grade": "CONFIRMED",
+      "status": "OPEN",
+      "date": "2026-12-26",
+      "platform": "ASIN-HHC own surface",
+      "surface": "Platform restarts; wake_check and anchor log",
+      "finding": "Six platform restarts in one day and lossy replacement are confirmed by the cited wake_check/anchor record. The claim that an older bundle was rolled back is NOT PROVEN and remains held.",
+      "evidence_path": "build/v3898/evidence/PLATFORM-RESTARTS-2026-12-26-GRADE.md",
+      "evidence_sha256": "d31f066de908f2cfe3b79c89f5055f2551bca480ffb7e2616d70dddadfadc640",
+      "raw_bytes_found_in_accessible_public_repos": false,
+      "next_evidence": "Publish the exact restart/wake_check and anchor-log evidence bytes; do not promote the held rollback claim."
+    }
+  ],
+  "disclosure": "The public anomaly page is the source for the published grades and summaries. The underlying artifact hashes and repository paths are disclosed, but this pass did not locate the raw anomaly files in the accessible public GitHub trees. The artifact bytes remain to be mirrored for independent reproduction."
+}

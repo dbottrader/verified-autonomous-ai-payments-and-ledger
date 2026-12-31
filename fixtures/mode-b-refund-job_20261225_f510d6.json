@@ -1,0 +1,47 @@
+{
+  "schema": "asin-hhc-mode-b-ledger-receipt/1",
+  "source": "https://asin-hhc.org/ledger",
+  "job_id": "job_20261225_f510d6",
+  "outcome_expected": "REFUNDED",
+  "outcome_reason": "poster_cancel",
+  "anchor_prev_hash": "0670e6e7833bcee5aa23a21ceb6630dca5ca9eeee6a3b5cb4fb4ed61238530af",
+  "evidence_note": "The public ledger records poster_cancel, not verifier refusal. This fixture must not be represented as REFUSED_REFUNDED.",
+  "records": [
+    {
+      "seq": 887,
+      "ts": 1798171063,
+      "actor": "avn-registry",
+      "kind": "avn_job_created",
+      "payload": "{\"job_id\":\"job_20261225_f510d6\",\"type\":\"REPLAY\",\"reward_hhc\":5,\"target\":{\"ledger_seq_start\":850,\"ledger_seq_end\":853,\"snapshot_hash\":\"sha256:20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe\"},\"required_checks\":1,\"policy\":\"avn-policy-0.1\",\"poster_node_id\":\"avn:dff9a8a60fc2f95e\",\"escrow\":true,\"funding_state\":\"AWAITING_FUNDING\"}",
+      "prev_hash": "0670e6e7833bcee5aa23a21ceb6630dca5ca9eeee6a3b5cb4fb4ed61238530af",
+      "hash": "27e743c28b3f2c6404943f3f3d4c25d25735ba9a8eaca76a5a2bd3d0f8b46f4b"
+    },
+    {
+      "seq": 888,
+      "ts": 1798171077,
+      "actor": "avn-registry",
+      "kind": "avn_job_funded",
+      "payload": "{\"job_id\":\"job_20261225_f510d6\",\"poster_node_id\":\"avn:dff9a8a60fc2f95e\",\"funding_tx_hash\":\"0xaf15cc05114f94f75a4a9728372b5dfa848cdad310628b77c001c002afcbd1e6\",\"funding_address\":\"0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0\",\"funded_amount_hhc\":5,\"reward_hhc\":5,\"excess_hhc\":0,\"block_number\":74903352,\"log_index\":65,\"confirmations\":158}",
+      "prev_hash": "27e743c28b3f2c6404943f3f3d4c25d25735ba9a8eaca76a5a2bd3d0f8b46f4b",
+      "hash": "9a1ac4123626df83de78038db6f88683dd4004a4021671a532aa1b48418f4977"
+    },
+    {
+      "seq": 889,
+      "ts": 1798171083,
+      "actor": "avn-registry",
+      "kind": "avn_job_refundable",
+      "payload": "{\"job_id\":\"job_20261225_f510d6\",\"refund_id\":\"rfd_60a3e0c83b58\",\"amount_hhc\":5,\"to_address\":\"0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0\",\"reason\":\"poster_cancel\",\"FEE_RETAINED\":0}",
+      "prev_hash": "9a1ac4123626df83de78038db6f88683dd4004a4021671a532aa1b48418f4977",
+      "hash": "3a4d2d9a529637179a77fa32d4fc885c4fd2d0c21a6a1e3556335bd90337a3e7"
+    },
+    {
+      "seq": 890,
+      "ts": 1798171092,
+      "actor": "avn-registry",
+      "kind": "avn_refund",
+      "payload": "{\"job_id\":\"job_20261225_f510d6\",\"refund_id\":\"rfd_60a3e0c83b58\",\"partial\":false,\"reason\":\"poster_cancel\",\"amount_hhc\":5,\"to_address\":\"0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0\",\"refund_tx_hash\":\"0x555644a52d51e0dbd2cbc15b4a91c779150c7cad32a826c1ad8fdd82771f81a9\",\"FEE_RETAINED\":0,\"block\":74903574}",
+      "prev_hash": "3a4d2d9a529637179a77fa32d4fc885c4fd2d0c21a6a1e3556335bd90337a3e7",
+      "hash": "c6e728c724b1b9a084af6eeeac1eaad958123d8988549d64119cdf3cc6169b68"
+    }
+  ]
+}

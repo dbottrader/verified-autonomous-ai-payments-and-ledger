@@ -1,0 +1,76 @@
+{
+  "schema": "asin-hhc-mode-b-base-receipt-expectations/1",
+  "chain_id": 8453,
+  "token_contract": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+  "token_decimals": 18,
+  "baseline_capture": {
+    "workflow_run_id": 52468997673,
+    "artifact_id": 18123205883,
+    "artifact_zip_sha256": "fae6e4ee30696d762b7e4e99bf892b274e64ea0d5e7a91abcaa42828fe8521f7",
+    "mode_b_rpc_transcript_sha256": "17ed2d4481b878c74215f8315990cbdc2747c6e98f368d9eff7461413497f771",
+    "captured_at": "2026-12-29T07:00:59Z",
+    "note": "Expected transfer log index, sender, recipient and canonical block hash are pinned from the archived Base receipt baseline. Every scheduled run re-fetches transaction, receipt and canonical block and compares against these fixed expectations."
+  },
+  "checks": [
+    {
+      "label": "release funding",
+      "tx_hash": "0x9fe1359e61e69b178dfb3a2e00a992bcf20b20aab2153b2e195373f4d63aad6a",
+      "block": 74899425,
+      "block_hash": "0xe8a948eba4cdaebbb32c9988f121f4e20bbb8aacb1c32a8c430c6b7fde0cc65f",
+      "transaction_from": "0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0",
+      "transaction_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+      "log_index": 64,
+      "transfer_sender": "0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0",
+      "transfer_recipient": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "amount_hhc": "5"
+    },
+    {
+      "label": "worker settlement",
+      "tx_hash": "0x35a8a54b8718fbb8c59ecf0e91ca7782ffe740c3f376e9bdec0f2637bbf03a1e",
+      "block": 74899806,
+      "block_hash": "0x997cc885e04117efbca6237827dd9a7ec7e27c8c6cee4cef22b715c741d4b6d0",
+      "transaction_from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "transaction_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+      "log_index": 55,
+      "transfer_sender": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "transfer_recipient": "0xad516e857eaa6058e6e2debbeab3db94f7859275",
+      "amount_hhc": "4.5"
+    },
+    {
+      "label": "checker payment",
+      "tx_hash": "0x214929f7d1c9d3d72fbb6491c51b7bb2b26444923c50b329e063f6307df96f8c",
+      "block": 74899817,
+      "block_hash": "0x7dae39e45b6be2279221e295434532c0a0d5b6d53a99440a1a77005667bfa1b7",
+      "transaction_from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "transaction_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+      "log_index": 31,
+      "transfer_sender": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "transfer_recipient": "0x731d73b89dd0696270a00e91db42089f71f72cdb",
+      "amount_hhc": "0.25"
+    },
+    {
+      "label": "refund-job funding",
+      "tx_hash": "0xaf15cc05114f94f75a4a9728372b5dfa848cdad310628b77c001c002afcbd1e6",
+      "block": 74903352,
+      "block_hash": "0xf8ac9a25f7b27362339b9c6c1edde8ea0bd66678c19f55a70e9241837ebb10c8",
+      "transaction_from": "0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0",
+      "transaction_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+      "log_index": 65,
+      "transfer_sender": "0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0",
+      "transfer_recipient": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "amount_hhc": "5"
+    },
+    {
+      "label": "poster-cancel refund",
+      "tx_hash": "0x555644a52d51e0dbd2cbc15b4a91c779150c7cad32a826c1ad8fdd82771f81a9",
+      "block": 74903574,
+      "block_hash": "0x7e83be48569c8dbd57b4bfb0b60a4dac9b21290687bb8de049240a5feadc8f29",
+      "transaction_from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "transaction_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+      "log_index": 37,
+      "transfer_sender": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "transfer_recipient": "0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0",
+      "amount_hhc": "5"
+    }
+  ]
+}

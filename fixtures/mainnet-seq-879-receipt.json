@@ -1,0 +1,25 @@
+{
+  "schema": "asin-hhc-public-ledger-entry/1",
+  "source": "https://asin-hhc.org/ledger",
+  "retrieved_at_utc": "2026-12-28",
+  "canonicalization": "sha256(json.dumps({ts,actor,kind,payload,prev_hash}, sort_keys=True, separators=(',',':'), ensure_ascii=True))",
+  "note": "Public ledger evidence fixture. payload is preserved as the exact JSON string stored in the ledger. Hash verification proves ledger-record integrity and linkage only; it does not independently prove Base transaction execution or signer identity.",
+  "previous_entry": {
+    "seq": 878,
+    "ts": 1798170315,
+    "actor": "avn-registry",
+    "kind": "avn_policy_evaluated",
+    "payload": "{\"policy_id\":\"avn-policy-0.1\",\"job_id\":\"job_20261225_118dc5\",\"receipt_id\":\"ace_58908c018ebc4fe09f1bf98666014ed4\",\"decision\":\"VERIFIED_COMPLETE\",\"guards\":{\"signatures_valid\":true,\"independent_check_agrees\":true,\"no_open_dispute\":true,\"no_duplicate\":true,\"pool_sufficient\":true},\"agreeing_check_ids\":[\"ace_e10c0847890a42f78edb47748af301fb\"],\"disagreeing_check_ids\":[],\"evaluated_at\":\"2026-12-25T03:45:14.905Z\",\"precheck\":{\"verdict\":\"MATCH\",\"recomputed_digest\":\"sha256:20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe\",\"first_mismatch_seq\":null,\"agrees_with_receipt\":true},\"escrow_collateralized\":true}",
+    "prev_hash": "5e3498f8db60be0e84a8ced2bab4b60e8dcb3a815e5f09be5b29a4b3b6d8e0fe",
+    "hash": "433921dbf0b1c64aa3147dfa9aa633ab1cc2634bf306decc690cfeadbd78afb9"
+  },
+  "entry": {
+    "seq": 879,
+    "ts": 1798170337,
+    "actor": "avn-registry",
+    "kind": "avn_settlement",
+    "payload": "{\"job_id\":\"job_20261225_118dc5\",\"program\":\"AVN-ESCROW\",\"claimant\":\"avn:b9177ee1a7a79aca\",\"to\":\"0xAD516e857eaA6058e6E2deBbEAb3Db94f7859275\",\"amount_hhc\":4.5,\"tx\":\"0x35a8a54b8718fbb8c59ecf0e91ca7782ffe740c3f376e9bdec0f2637bbf03a1e\",\"block\":74899806,\"token_contract\":\"0xa858098fc91af7bfdd9549973f2209dad4bfcccc\",\"policy_record_seq\":878,\"gross_escrow_hhc\":5,\"worker_paid_hhc\":4.5,\"FEE_RETAINED\":0.5,\"checker_paid_hhc\":0.25,\"layer_retained_hhc\":0.25,\"checker_node_id\":\"avn:51d33c70272157e6\",\"funding_tx_hash\":\"0x9fe1359e61e69b178dfb3a2e00a992bcf20b20aab2153b2e195373f4d63aad6a\",\"funding_address\":\"0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0\",\"related_party\":false}",
+    "prev_hash": "433921dbf0b1c64aa3147dfa9aa633ab1cc2634bf306decc690cfeadbd78afb9",
+    "hash": "0edcdbc5d687003f7a8e01bc48774a839d5819e2e10816085e7c5237869cfcdd"
+  }
+}

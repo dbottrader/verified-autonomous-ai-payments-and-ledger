@@ -1,0 +1,105 @@
+schema_version: "1.0"
+prepared_at: "2026-12-30"
+grading:
+  MATCH: "Recomputed against identified primary evidence within the stated scope."
+  STALE: "Previously accurate or source-backed, but timestamp/state is no longer current."
+  WRONG: "Contradicted by primary evidence."
+  NOT_ESTABLISHED: "Evidence is missing; name the exact artifact and where it should live."
+  HOLD: "Primary sources materially conflict; do not choose an interpretation until reconciled."
+claims:
+  - id: C01
+    claim: "The public evaluator recomputes canonical receipt integrity and includes negative controls."
+    grade: "MATCH_WITHIN_PUBLIC_KIT"
+    evidence: ["S14", "S15"]
+    limitation: "Does not authenticate the publisher or certify production security."
+  - id: C02
+    claim: "The public Mode B release and poster-cancel refund fixtures are production-derived extracts and replay."
+    grade: "MATCH_WITHIN_PINNED_FIXTURES"
+    evidence: ["S14", "S15", "S17", "S20"]
+    limitation: "Pinned extracts are not a complete live-source replay of production."
+  - id: C03
+    claim: "Five Mode B Base transaction checks passed in the audited CI matrix on 2026-12-29."
+    grade: "MATCH_AS_OF_RUN"
+    evidence: ["S15", "S20"]
+    limitation: "Re-run RPC checks; historical CI success is not perpetual chain-state evidence."
+  - id: C04
+    claim: "The public live-state capture reported ledger seq 891 and eight reconciled settlement rows."
+    grade: "MATCH_AS_OF_CAPTURE"
+    evidence: ["S03", "S06"]
+    limitation: "Capture generated 2026-12-30T14:40:03.620Z; live head seq 891; counts as of 2026-12-26. Four external QUEST-004, one external QUEST-005, one house AVN test-bounty, two house AVN-ESCROW. Not eight customers or sales."
+  - id: C05
+    claim: "ASIN-HHC has customer sales or revenue."
+    grade: "WRONG_AS_OF_2026-12-26"
+    evidence: ["S03", "S04", "S06"]
+    limitation: "Published counts show sales 0 and revenue USD 0; project-funded settlements are not customer revenue."
+  - id: C06
+    claim: "The complete 891-entry ledger history and all settlement receipts have been independently audited by the corporate kit."
+    grade: "NOT_ESTABLISHED"
+    evidence: ["S15", "S16"]
+    missing_evidence: "Byte-complete ledger export seq 1-891 with SHA-256; per-row canonical hash replay; raw Base RPC receipt/transcript for every settlement row, plus the separately identified Mode A sample and claimant transfers."
+    expected_location: "Corporate evaluation repository: fixtures/historical/ plus replay manifest and CI artifacts."
+  - id: C07
+    claim: "All public historical failures, refusals, anomalies, and corrections are reconciled row-by-row."
+    grade: "NOT_ESTABLISHED"
+    evidence: ["S15", "S16"]
+    missing_evidence: "One-row-per-record reconciliation with stable hash, outcome class, correction linkage, evidence grade, and reproduction command."
+    expected_location: "Corporate evaluation repository: historical reconciliation register and fixtures."
+  - id: C08
+    claim: "The public ledger proves there was no off-ledger human involvement."
+    grade: "NOT_ESTABLISHED"
+    evidence: ["S15", "S17"]
+    missing_evidence: "Runtime/deployment audit logs or independent execution attestation binding the actual runtime to the ledger sequence."
+    expected_location: "Separately scoped sanitized runtime audit artifact."
+  - id: C09
+    claim: "The governing Payment A/B architecture requires manual review before settlement."
+    grade: "WRONG_AS_GOVERNING_ARCHITECTURE; HISTORICAL_COPY_STALE"
+    evidence: ["PAYMENT-A-B-AUTONOMY-CLARIFICATION-2026-12-30.md", "S14", "S15"]
+    limitation: "The founder's dated governing statement is that both methods are fully autonomous and tested, with optional HITL. Older public manual-review wording is stale historical material. Public fixtures and ledger records support only their stated event/replay scope and do not prove the absence of off-ledger human activity. See C13 for the separately graded founder attestation."
+  - id: C10
+    claim: "Every listed product is equally mature and production-ready."
+    grade: "NOT_ESTABLISHED"
+    evidence: ["S01", "S02", "S07", "S08", "S09", "S11"]
+    missing_evidence: "Per-product maturity matrix with deployed version, live endpoint, tests, owner, limitations, and independent evidence."
+    expected_location: "Public product capability register maintained with release receipts."
+  - id: C11
+    claim: "Track 2 symbolic/physical hypotheses are established by Track 1 receipts."
+    grade: "WRONG"
+    evidence: ["S02"]
+    limitation: "Tracks have separate evidence bars; frequency/physical effects and symbolic-compression gains are not established."
+  - id: C12
+    claim: "Target institutions have agreed to partner, sponsor, buy, endorse, or evaluate ASIN-HHC."
+    grade: "NOT_ESTABLISHED"
+    evidence: ["S22"]
+    limitation: "Target packages are proposals only; no institutional commitment is claimed."
+  - id: C13
+    claim: "Payment A and Payment B are fully autonomous and tested, with optional rather than mandatory HITL."
+    grade: "FOUNDER_ASSERTED_GOVERNING_ARCHITECTURE"
+    evidence: ["PAYMENT-A-B-AUTONOMY-CLARIFICATION-2026-12-30.md"]
+    limitation: "This is the founder's governing architecture/test attestation. Public Mode A and Mode B records independently support only their specifically documented settlement and fixture properties; they do not prove every internal test or the absence of off-ledger human activity. Independent replay is evidence/control, not a human authorization gate."
+  - id: C14
+    claim: "ASIN-HHC's public visibility is an intentional first-year strategy, with selected decentralized distribution contemplated for durable access."
+    grade: "MATCH_AS_DOCUMENTED_FOUNDER_STRATEGY"
+    evidence: ["S23", "S14", "S12", "S13"]
+    limitation: "The strategy is documented; no specific IPFS, Arweave, or other decentralized mirror is claimed as deployed without a content identifier, timestamp, and retrieval receipt."
+  - id: C15
+    claim: "ASIN-HHC's build direction, methods, and approach were developed with committee guidance under founder direction."
+    grade: "FOUNDER_ATTESTED"
+    evidence: ["S23", "S12", "S13"]
+    limitation: "The founder statement and governed records support the founder-attested account of committee-guided development; the public pipeline and seat instructions document the prescribed method. The private record is not externally inspectable, so individual seat contributions, approvals, and their linkage to particular public commits are not independently verified by this claim."
+
+  - id: C16
+    claim: "The public status surfaces consistently represent the same current operating state and payment architecture."
+    grade: "WRONG_AS_OBSERVED_2026-12-30"
+    evidence: ["S03", "S04", "S05", "S06", "S27"]
+    limitation: "The live-state endpoint reports seq 891; ledger/head is a snapshot at seq 853; ops.json was generated 2026-12-29T22:44:04Z; status.json returns a redirect-style stub carrying a mixed-date count string; and /status still says manual review is required and uses a Refusal-refunded label for the poster_cancel job. Re-fetch after deployment; do not treat these dated observations as perpetual."
+  - id: C17
+    claim: "The public repository provides a direct, provider-neutral AI evaluation path with a reusable prompt and standardized result format."
+    grade: "MATCH_AS_PUBLISHED_ARTIFACT"
+    evidence: ["S14", "S28"]
+    limitation: "This establishes that the evaluation instructions, prompt, report template, and JSON schema are published. It does not establish that any external model or institution has run an evaluation."
+
+  - id: C18
+    claim: "ASIN-HHC publishes a seven-stage operating pipeline and source-first seat instructions."
+    grade: "MATCH_AS_PUBLISHED_METHOD"
+    evidence: ["S12", "S13"]
+    limitation: "Published instructions establish the documented method, not that every historical build followed every step or that each specific seat contribution is independently verified."

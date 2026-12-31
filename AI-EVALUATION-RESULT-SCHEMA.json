@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "the public evaluation repository/blob/main/AI-EVALUATION-RESULT-SCHEMA.json",
+  "title": "ASIN-HHC Independent AI Evaluation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "evaluated_at_utc",
+    "evaluator",
+    "target",
+    "scope",
+    "execution",
+    "dimension_scores",
+    "claim_findings",
+    "critical_findings",
+    "missing_evidence",
+    "overall_disposition",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "branch",
+        "commit_sha"
+      ],
+      "properties": {
+        "repository": {
+          "const": "dbottrader/asin-hhc-proof-of-pay-evaluation"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "desk_review",
+        "source_inspection",
+        "local_execution",
+        "live_rpc",
+        "mixed"
+      ]
+    },
+    "execution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "command",
+          "executed",
+          "result"
+        ],
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "executed": {
+            "type": "boolean"
+          },
+          "environment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "result": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "dimension_scores": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "score",
+          "scope",
+          "rationale",
+          "evidence"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "reproducibility",
+              "integrity_and_verification",
+              "provenance_and_auditability",
+              "security_and_trust_boundaries",
+              "architecture_and_integration",
+              "product_clarity_and_usability",
+              "operational_readiness",
+              "commercial_evidence"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "claim_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "verdict",
+          "evidence",
+          "result",
+          "limitations"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "MATCH",
+              "STALE",
+              "WRONG",
+              "NOT_ESTABLISHED",
+              "HOLD",
+              "FOUNDER_ASSERTED"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "string"
+          },
+          "missing_evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "critical_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "finding",
+          "evidence"
+        ],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "finding": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item",
+          "why_needed",
+          "expected_location",
+          "owner"
+        ],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "why_needed": {
+            "type": "string"
+          },
+          "expected_location": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "evaluator",
+              "operator",
+              "independent_reviewer",
+              "contracted_party"
+            ]
+          }
+        }
+      }
+    },
+    "overall_disposition": {
+      "type": "string",
+      "enum": [
+        "READY_FOR_BOUNDED_EXTERNAL_EVALUATION",
+        "READY_FOR_SCOPED_PILOT_DISCUSSION",
+        "NOT_READY",
+        "HOLD"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

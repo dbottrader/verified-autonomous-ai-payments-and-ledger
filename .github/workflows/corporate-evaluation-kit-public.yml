@@ -1,0 +1,73 @@
+name: corporate-evaluation-kit-public
+
+on:
+  push:
+    paths:
+      - "**"
+      - ".github/workflows/corporate-evaluation-kit-public.yml"
+  pull_request:
+    paths:
+      - "**"
+      - ".github/workflows/corporate-evaluation-kit-public.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.11"
+            os: ubuntu-latest
+          - python-version: "3.12"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run dependency-free unit tests
+        working-directory: .
+        run: python -m unittest discover -s tests -v
+      - name: Compile public verification tools
+        working-directory: .
+        run: python -m py_compile mode_b_receipt_verifier.py tools/verify_base_receipts.py tools/replay_mode_b_evidence.py tools/acquire_live_evidence.py
+      - name: Replay published non-synthetic Mode B evidence
+        working-directory: .
+        run: python tools/replay_mode_b_evidence.py
+      - name: Verify published Base Mainnet transaction receipts
+        working-directory: .
+        run: python tools/verify_base_receipts.py --rpc https://base-rpc.publicnode.com --confirmations 12
+      - name: Run synthetic demo (separate reference only)
+        working-directory: .
+        run: python demo.py
+
+  live-evidence:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Acquire current public ledger and replay seven historical Base settlements
+        run: python tools/acquire_live_evidence.py --rpc https://base-rpc.publicnode.com --outdir build/live-evidence
+      - name: Verify and archive five Mode B Base receipts
+        run: python tools/verify_base_receipts.py --rpc https://base-rpc.publicnode.com --confirmations 12 --transcript build/live-evidence/mode-b-rpc-transcript.jsonl --json-out build/live-evidence/mode-b-receipt-verification.json
+      - name: Preserve raw public-source and JSON-RPC evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-public-evidence-${{ github.run_id }}
+          path: build/live-evidence/
+          if-no-files-found: warn
+          retention-days: 90

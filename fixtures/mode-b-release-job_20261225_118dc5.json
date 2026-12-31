@@ -1,0 +1,63 @@
+{
+  "schema": "asin-hhc-mode-b-ledger-receipt/1",
+  "source": "https://asin-hhc.org/ledger",
+  "job_id": "job_20261225_118dc5",
+  "outcome_expected": "RELEASED",
+  "anchor_prev_hash": "a4f9dab7c2f7b552b86ff3a4d2a019b9fca043d24ca07e334a1f42d4505eeea8",
+  "records": [
+    {
+      "seq": 875,
+      "ts": 1798170278,
+      "actor": "avn-registry",
+      "kind": "avn_job_created",
+      "payload": "{\"job_id\":\"job_20261225_118dc5\",\"type\":\"REPLAY\",\"reward_hhc\":5,\"target\":{\"ledger_seq_start\":850,\"ledger_seq_end\":853,\"snapshot_hash\":\"sha256:20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe\"},\"required_checks\":1,\"policy\":\"avn-policy-0.1\",\"poster_node_id\":\"avn:dff9a8a60fc2f95e\",\"escrow\":true,\"funding_state\":\"AWAITING_FUNDING\"}",
+      "prev_hash": "a4f9dab7c2f7b552b86ff3a4d2a019b9fca043d24ca07e334a1f42d4505eeea8",
+      "hash": "49b5dadb49003b44eeda6803eb93a68d1bd9e0eff55ce38ef9946cfc97f9e3bd"
+    },
+    {
+      "seq": 876,
+      "ts": 1798170289,
+      "actor": "avn-registry",
+      "kind": "avn_job_funded",
+      "payload": "{\"job_id\":\"job_20261225_118dc5\",\"poster_node_id\":\"avn:dff9a8a60fc2f95e\",\"funding_tx_hash\":\"0x9fe1359e61e69b178dfb3a2e00a992bcf20b20aab2153b2e195373f4d63aad6a\",\"funding_address\":\"0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0\",\"funded_amount_hhc\":5,\"reward_hhc\":5,\"excess_hhc\":0,\"block_number\":74899425,\"log_index\":64,\"confirmations\":146}",
+      "prev_hash": "49b5dadb49003b44eeda6803eb93a68d1bd9e0eff55ce38ef9946cfc97f9e3bd",
+      "hash": "e2c56724b4d45cd12ef7d14a4e64507cc9d69428de09b53ea9ccdc73867bc2e4"
+    },
+    {
+      "seq": 877,
+      "ts": 1798170314,
+      "actor": "avn-registry",
+      "kind": "avn_job_checked",
+      "payload": "{\"job_id\":\"job_20261225_118dc5\",\"receipt_id\":\"ace_58908c018ebc4fe09f1bf98666014ed4\",\"check_ids\":[\"ace_e10c0847890a42f78edb47748af301fb\"]}",
+      "prev_hash": "e2c56724b4d45cd12ef7d14a4e64507cc9d69428de09b53ea9ccdc73867bc2e4",
+      "hash": "5e3498f8db60be0e84a8ced2bab4b60e8dcb3a815e5f09be5b29a4b3b6d8e0fe"
+    },
+    {
+      "seq": 878,
+      "ts": 1798170315,
+      "actor": "avn-registry",
+      "kind": "avn_policy_evaluated",
+      "payload": "{\"policy_id\":\"avn-policy-0.1\",\"job_id\":\"job_20261225_118dc5\",\"receipt_id\":\"ace_58908c018ebc4fe09f1bf98666014ed4\",\"decision\":\"VERIFIED_COMPLETE\",\"guards\":{\"signatures_valid\":true,\"independent_check_agrees\":true,\"no_open_dispute\":true,\"no_duplicate\":true,\"pool_sufficient\":true},\"agreeing_check_ids\":[\"ace_e10c0847890a42f78edb47748af301fb\"],\"disagreeing_check_ids\":[],\"evaluated_at\":\"2026-12-25T03:45:14.905Z\",\"precheck\":{\"verdict\":\"MATCH\",\"recomputed_digest\":\"sha256:20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe\",\"first_mismatch_seq\":null,\"agrees_with_receipt\":true},\"escrow_collateralized\":true}",
+      "prev_hash": "5e3498f8db60be0e84a8ced2bab4b60e8dcb3a815e5f09be5b29a4b3b6d8e0fe",
+      "hash": "433921dbf0b1c64aa3147dfa9aa633ab1cc2634bf306decc690cfeadbd78afb9"
+    },
+    {
+      "seq": 879,
+      "ts": 1798170337,
+      "actor": "avn-registry",
+      "kind": "avn_settlement",
+      "payload": "{\"job_id\":\"job_20261225_118dc5\",\"program\":\"AVN-ESCROW\",\"claimant\":\"avn:b9177ee1a7a79aca\",\"to\":\"0xAD516e857eaA6058e6E2deBbEAb3Db94f7859275\",\"amount_hhc\":4.5,\"tx\":\"0x35a8a54b8718fbb8c59ecf0e91ca7782ffe740c3f376e9bdec0f2637bbf03a1e\",\"block\":74899806,\"token_contract\":\"0xa858098fc91af7bfdd9549973f2209dad4bfcccc\",\"policy_record_seq\":878,\"gross_escrow_hhc\":5,\"worker_paid_hhc\":4.5,\"FEE_RETAINED\":0.5,\"checker_paid_hhc\":0.25,\"layer_retained_hhc\":0.25,\"checker_node_id\":\"avn:51d33c70272157e6\",\"funding_tx_hash\":\"0x9fe1359e61e69b178dfb3a2e00a992bcf20b20aab2153b2e195373f4d63aad6a\",\"funding_address\":\"0x14fe026dc2cc3d547eade2929b5f615bd07bd9a0\",\"related_party\":false}",
+      "prev_hash": "433921dbf0b1c64aa3147dfa9aa633ab1cc2634bf306decc690cfeadbd78afb9",
+      "hash": "0edcdbc5d687003f7a8e01bc48774a839d5819e2e10816085e7c5237869cfcdd"
+    },
+    {
+      "seq": 880,
+      "ts": 1798170339,
+      "actor": "avn-registry",
+      "kind": "avn_checker_paid",
+      "payload": "{\"job_id\":\"job_20261225_118dc5\",\"checker_node_id\":\"avn:51d33c70272157e6\",\"amount_hhc\":0.25,\"to\":\"0x731d73b89dd0696270a00e91db42089f71f72cdb\",\"tx\":\"0x214929f7d1c9d3d72fbb6491c51b7bb2b26444923c50b329e063f6307df96f8c\",\"block\":74899817}",
+      "prev_hash": "0edcdbc5d687003f7a8e01bc48774a839d5819e2e10816085e7c5237869cfcdd",
+      "hash": "f0e74e1ee899f076a94872d18cd69c91d2a30f9eb01fe42a2d9dd5492907516f"
+    }
+  ]
+}
